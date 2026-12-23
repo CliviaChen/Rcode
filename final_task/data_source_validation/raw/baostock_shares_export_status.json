@@ -1,0 +1,768 @@
+{
+  "generated_at": "2026-12-22T16:20:00+08:00",
+  "export_kind": "partial — BaoStock shares added; order-flow funds still unavailable",
+  "source_daily_file": "E:\\R\\Rcode\\final_task\\data_source_validation\\raw\\baostock_csi300_daily.csv.gz",
+  "source_daily_sha256": "c5a96688021371dd1f3497dfb42c7099a9544d474a200a86df7ac43cd7443f92",
+  "source_daily_unchanged": true,
+  "quarterly_raw_cache_file": "E:\\R\\Rcode\\final_task\\data_source_validation\\cache\\baostock_profit_shares_quarterly_raw.csv",
+  "quarterly_raw_cache_sha256": "35f95bd293b2513f698b4b6818e789f4b8ae26723bf267430709f71704bc2a7c",
+  "quarterly_audit_file": "E:\\R\\Rcode\\final_task\\data_source_validation\\raw\\baostock_profit_shares_quarterly.csv",
+  "quarterly_audit_sha256": "b85aafa067b4376671aa5f0cd9f7b0035b438f1182210c447df4132401924e8c",
+  "output_file": "E:\\R\\Rcode\\final_task\\data_source_validation\\raw\\baostock_csi300_daily_with_shares_partial.csv.gz",
+  "output_sha256": "0fc7fecf933439feb3750a947b44a2b2b9e7ea5ee930aed2883d2d81567aa386",
+  "output_size_bytes": 25986712,
+  "rows": 303806,
+  "stocks": 300,
+  "trading_dates": 1021,
+  "date_min": "2022-10-10",
+  "date_max": "2026-12-21",
+  "original_column_count": 18,
+  "appended_columns": [
+    "total_share",
+    "float_share",
+    "main_net_inflow_yuan"
+  ],
+  "original_column_names": [
+    "date",
+    "stock_code",
+    "stock_name",
+    "code",
+    "open",
+    "high",
+    "low",
+    "close",
+    "preclose",
+    "volume",
+    "amount",
+    "adjustflag",
+    "turn",
+    "tradestatus",
+    "pctChg",
+    "isST",
+    "close_tr",
+    "ret1_from_pct"
+  ],
+  "verification": {
+    "verified_original_18_fields_identical_for_all_rows": true,
+    "verified_row_count": 303806,
+    "verified_blank_main_net_inflow_rows": 303806,
+    "verified_positive_integer_share_values": 303806,
+    "rows_written": 303806
+  },
+  "total_share": {
+    "available": true,
+    "units": "shares (股)",
+    "source": "BaoStock query_profit_data → totalShare",
+    "coverage_rows": 303806,
+    "coverage_stocks": 300,
+    "mapping": "Quarterly report-period-end totalShare mapped to daily dates. Where daily volume/turnover implied float is closer to the next quarter's reported liqaShare, the next report's totalShare is used early from the date detected by that daily float proxy. For stocks first observed after the panel start, pre-listing reports are excluded and the earliest post-listing report is backfilled to listing through that report period-end.",
+    "caveat": "Approximate total-share series: quarterly reported snapshot plus an inferred effective-date proxy from daily float. A restricted-share change that never affects float is only observed at quarter-end; this is not strict publication-date point-in-time and not an exact daily corporate-action timeline. Where a reported snapshot lags inferred float beyond the rounding allowance, total_share is instead set to ceil(inferred float_share) as a flagged lower-bound estimate (see rows_total_share_replaced_by_inferred_float_lower_bound). Values in 股 are nominal total shares, not market cap; do not multiply the adjusted close by shares to obtain actual historical market capitalization.",
+    "stocks_by_mapping_mode": {
+      "latest_period_end_le_daily_date": 292,
+      "post_listing_earliest_backfilled_to_first_obs": 8
+    },
+    "late_first_observed_stocks": [
+      {
+        "code": "sz.301165",
+        "first_observed_trading_date": "2022-11-21",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2022-12-31",
+        "first_eligible_reported_total_share": 568181818
+      },
+      {
+        "code": "sh.601136",
+        "first_observed_trading_date": "2022-12-22",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2022-12-31",
+        "first_eligible_reported_total_share": 2733333800
+      },
+      {
+        "code": "sh.688506",
+        "first_observed_trading_date": "2023-01-06",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2023-03-31",
+        "first_eligible_reported_total_share": 401000000
+      },
+      {
+        "code": "sh.688472",
+        "first_observed_trading_date": "2023-06-09",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2023-06-30",
+        "first_eligible_reported_total_share": 3607058824
+      },
+      {
+        "code": "sh.603296",
+        "first_observed_trading_date": "2023-08-08",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2023-09-30",
+        "first_eligible_reported_total_share": 724252410
+      },
+      {
+        "code": "sz.001391",
+        "first_observed_trading_date": "2024-12-30",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2024-12-31",
+        "first_eligible_reported_total_share": 12010704725
+      },
+      {
+        "code": "sh.600930",
+        "first_observed_trading_date": "2025-07-16",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2025-09-30",
+        "first_eligible_reported_total_share": 41714285714
+      },
+      {
+        "code": "sz.001280",
+        "first_observed_trading_date": "2025-12-03",
+        "mode": "post_listing_earliest_backfilled_to_first_obs",
+        "first_eligible_report_period_end": "2025-12-31",
+        "first_eligible_reported_total_share": 2068181818
+      }
+    ],
+    "rows_using_a_later_report_total_early_via_daily_float_proxy": 13267,
+    "stocks_using_a_later_report_total_early_via_daily_float_proxy": 184,
+    "rows_selected_via_closer_liqaShare_of_next_report": 13267,
+    "override_examples": [
+      {
+        "code": "sz.000063",
+        "date": "2023-08-07",
+        "baseline_report_period_end": "2023-06-30",
+        "selected_report_period_end": "2023-09-30",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 4026968892,
+        "selected_reported_total_share": 4783248652
+      },
+      {
+        "code": "sz.000063",
+        "date": "2023-08-08",
+        "baseline_report_period_end": "2023-06-30",
+        "selected_report_period_end": "2023-09-30",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 4027005689,
+        "selected_reported_total_share": 4783248652
+      },
+      {
+        "code": "sz.000100",
+        "date": "2022-12-16",
+        "baseline_report_period_end": "2022-09-30",
+        "selected_report_period_end": "2022-12-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 13651167724,
+        "selected_reported_total_share": 17071891607
+      },
+      {
+        "code": "sz.000100",
+        "date": "2022-12-19",
+        "baseline_report_period_end": "2022-09-30",
+        "selected_report_period_end": "2022-12-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 13652122054,
+        "selected_reported_total_share": 17071891607
+      },
+      {
+        "code": "sz.000301",
+        "date": "2022-12-28",
+        "baseline_report_period_end": "2022-09-30",
+        "selected_report_period_end": "2022-12-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 5232645316,
+        "selected_reported_total_share": 6611189232
+      },
+      {
+        "code": "sz.000301",
+        "date": "2022-12-29",
+        "baseline_report_period_end": "2022-09-30",
+        "selected_report_period_end": "2022-12-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 5233538054,
+        "selected_reported_total_share": 6611189232
+      },
+      {
+        "code": "sz.000333",
+        "date": "2023-04-20",
+        "baseline_report_period_end": "2023-03-31",
+        "selected_report_period_end": "2023-06-30",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 6880128085,
+        "selected_reported_total_share": 7022181291
+      },
+      {
+        "code": "sz.000333",
+        "date": "2023-04-21",
+        "baseline_report_period_end": "2023-03-31",
+        "selected_report_period_end": "2023-06-30",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 6880372887,
+        "selected_reported_total_share": 7022181291
+      },
+      {
+        "code": "sz.000338",
+        "date": "2025-04-21",
+        "baseline_report_period_end": "2025-03-31",
+        "selected_report_period_end": "2025-06-30",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 4982141872,
+        "selected_reported_total_share": 8715671296
+      },
+      {
+        "code": "sz.000338",
+        "date": "2026-03-17",
+        "baseline_report_period_end": "2025-12-31",
+        "selected_report_period_end": "2026-03-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 5003559739,
+        "selected_reported_total_share": 8712397096
+      },
+      {
+        "code": "sz.000408",
+        "date": "2025-03-04",
+        "baseline_report_period_end": "2024-12-31",
+        "selected_report_period_end": "2025-03-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 1570254585,
+        "selected_reported_total_share": 1570225745
+      },
+      {
+        "code": "sz.000408",
+        "date": "2025-03-05",
+        "baseline_report_period_end": "2024-12-31",
+        "selected_report_period_end": "2025-03-31",
+        "rule": "daily float closer to next report liqaShare",
+        "implied_float_share": 1570152722,
+        "selected_reported_total_share": 1570225745
+      }
+    ],
+    "rows_clipped_to_earliest_report_before_its_period_end": 578,
+    "rows_total_share_replaced_by_inferred_float_lower_bound": 1238,
+    "stocks_total_share_replaced_by_inferred_float_lower_bound": [
+      "sh.600000",
+      "sh.600089",
+      "sh.600183",
+      "sh.600233",
+      "sh.600482",
+      "sh.600584",
+      "sh.600919",
+      "sh.600926",
+      "sh.601006",
+      "sh.601009",
+      "sh.601127",
+      "sh.601229",
+      "sh.601689",
+      "sh.601838",
+      "sh.601878",
+      "sh.603501",
+      "sh.603799",
+      "sh.603893",
+      "sh.603986",
+      "sh.605117",
+      "sh.688008",
+      "sh.688012",
+      "sh.688111",
+      "sh.688521",
+      "sz.002050",
+      "sz.002463",
+      "sz.300014",
+      "sz.300394",
+      "sz.300418"
+    ],
+    "reported_total_replaced_examples": [
+      {
+        "code": "sz.002050",
+        "date": "2023-07-19",
+        "turn": 0.6861,
+        "reported_total_share_before_floor": 3592421268,
+        "implied_float_share": 3621122285,
+        "total_share_lower_bound_used": 3621122285,
+        "turnover_rounding_allowance": 9.745080891998251e-05
+      },
+      {
+        "code": "sz.002050",
+        "date": "2023-07-20",
+        "turn": 1.0585,
+        "reported_total_share_before_floor": 3592421268,
+        "implied_float_share": 3620890033,
+        "total_share_lower_bound_used": 3620890033,
+        "turnover_rounding_allowance": 6.668398677373642e-05
+      },
+      {
+        "code": "sz.002463",
+        "date": "2026-11-10",
+        "turn": 3.568,
+        "reported_total_share_before_floor": 1928555322,
+        "implied_float_share": 1932578279,
+        "total_share_lower_bound_used": 1932578279,
+        "turnover_rounding_allowance": 2.6816143497757847e-05
+      },
+      {
+        "code": "sz.002463",
+        "date": "2026-11-11",
+        "turn": 4.158,
+        "reported_total_share_before_floor": 1928555322,
+        "implied_float_share": 1932598942,
+        "total_share_lower_bound_used": 1932598942,
+        "turnover_rounding_allowance": 2.443001443001443e-05
+      },
+      {
+        "code": "sz.300014",
+        "date": "2026-04-20",
+        "turn": 2.8982,
+        "reported_total_share_before_floor": 2076061273,
+        "implied_float_share": 2091515009,
+        "total_share_lower_bound_used": 2091515009,
+        "turnover_rounding_allowance": 3.070250500310538e-05
+      },
+      {
+        "code": "sz.300014",
+        "date": "2026-04-21",
+        "turn": 5.0974,
+        "reported_total_share_before_floor": 2076061273,
+        "implied_float_share": 2091541433,
+        "total_share_lower_bound_used": 2091541433,
+        "turnover_rounding_allowance": 2.1770706634754972e-05
+      },
+      {
+        "code": "sz.300394",
+        "date": "2024-05-30",
+        "turn": 2.2091,
+        "reported_total_share_before_floor": 394886777,
+        "implied_float_share": 503273415,
+        "total_share_lower_bound_used": 503273415,
+        "turnover_rounding_allowance": 3.716038205604093e-05
+      },
+      {
+        "code": "sz.300394",
+        "date": "2024-05-31",
+        "turn": 2.9471,
+        "reported_total_share_before_floor": 394886777,
+        "implied_float_share": 503272573,
+        "total_share_lower_bound_used": 503272573,
+        "turnover_rounding_allowance": 3.035899698008212e-05
+      },
+      {
+        "code": "sz.300418",
+        "date": "2024-06-07",
+        "turn": 4.6554,
+        "reported_total_share_before_floor": 1215007204,
+        "implied_float_share": 1225002191,
+        "total_share_lower_bound_used": 1225002191,
+        "turnover_rounding_allowance": 2.288825879623663e-05
+      },
+      {
+        "code": "sz.300418",
+        "date": "2024-06-11",
+        "turn": 2.5679,
+        "reported_total_share_before_floor": 1215007204,
+        "implied_float_share": 1225000000,
+        "total_share_lower_bound_used": 1225000000,
+        "turnover_rounding_allowance": 3.336539584874801e-05
+      },
+      {
+        "code": "sh.600000",
+        "date": "2025-07-10",
+        "turn": 0.3831,
+        "reported_total_share_before_floor": 30264499183,
+        "implied_float_share": 30271033151,
+        "total_share_lower_bound_used": 30271033151,
+        "turnover_rounding_allowance": 0.00016661707126076742
+      },
+      {
+        "code": "sh.600000",
+        "date": "2025-07-17",
+        "turn": 0.1555,
+        "reported_total_share_before_floor": 30264499183,
+        "implied_float_share": 30277009646,
+        "total_share_lower_bound_used": 30277009646,
+        "turnover_rounding_allowance": 0.0003958520900321544
+      },
+      {
+        "code": "sh.600089",
+        "date": "2022-10-25",
+        "turn": 1.2461,
+        "reported_total_share_before_floor": 3871967205,
+        "implied_float_share": 3873697215,
+        "total_share_lower_bound_used": 3873697215,
+        "turnover_rounding_allowance": 5.815022871358639e-05
+      },
+      {
+        "code": "sh.600089",
+        "date": "2022-10-26",
+        "turn": 1.236,
+        "reported_total_share_before_floor": 3871967205,
+        "implied_float_share": 3873690615,
+        "total_share_lower_bound_used": 3873690615,
+        "turnover_rounding_allowance": 5.854368932038835e-05
+      },
+      {
+        "code": "sh.600183",
+        "date": "2023-05-19",
+        "turn": 0.6749,
+        "reported_total_share_before_floor": 2338040957,
+        "implied_float_share": 2340889169,
+        "total_share_lower_bound_used": 2340889169,
+        "turnover_rounding_allowance": 9.89020595643799e-05
+      },
+      {
+        "code": "sh.600183",
+        "date": "2023-05-22",
+        "turn": 0.5928,
+        "reported_total_share_before_floor": 2338040957,
+        "implied_float_share": 2341179318,
+        "total_share_lower_bound_used": 2341179318,
+        "turnover_rounding_allowance": 0.00011121457489878543
+      },
+      {
+        "code": "sh.600233",
+        "date": "2023-06-05",
+        "turn": 0.2975,
+        "reported_total_share_before_floor": 3441710237,
+        "implied_float_share": 3442442353,
+        "total_share_lower_bound_used": 3442442353,
+        "turnover_rounding_allowance": 0.00021168067226890757
+      },
+      {
+        "code": "sh.600233",
+        "date": "2023-06-06",
+        "turn": 0.2864,
+        "reported_total_share_before_floor": 3441710237,
+        "implied_float_share": 3442758729,
+        "total_share_lower_bound_used": 3442758729,
+        "turnover_rounding_allowance": 0.00021949720670391064
+      },
+      {
+        "code": "sh.600482",
+        "date": "2024-07-31",
+        "turn": 1.312,
+        "reported_total_share_before_floor": 2190711509,
+        "implied_float_share": 2198998018,
+        "total_share_lower_bound_used": 2198998018,
+        "turnover_rounding_allowance": 5.573170731707317e-05
+      },
+      {
+        "code": "sh.600482",
+        "date": "2024-08-01",
+        "turn": 0.789,
+        "reported_total_share_before_floor": 2190711509,
+        "implied_float_share": 2198967047,
+        "total_share_lower_bound_used": 2198967047,
+        "turnover_rounding_allowance": 8.604562737642586e-05
+      },
+      {
+        "code": "sh.600584",
+        "date": "2024-05-07",
+        "turn": 1.6035,
+        "reported_total_share_before_floor": 1789035735,
+        "implied_float_share": 1789446149,
+        "total_share_lower_bound_used": 1789446149,
+        "turnover_rounding_allowance": 4.741814780168382e-05
+      },
+      {
+        "code": "sh.600584",
+        "date": "2024-05-08",
+        "turn": 1.2005,
+        "reported_total_share_before_floor": 1789035735,
+        "implied_float_share": 1789401249,
+        "total_share_lower_bound_used": 1789401249,
+        "turnover_rounding_allowance": 5.997917534360684e-05
+      },
+      {
+        "code": "sh.600919",
+        "date": "2023-08-07",
+        "turn": 0.6883,
+        "reported_total_share_before_floor": 15519093536,
+        "implied_float_share": 15855118844,
+        "total_share_lower_bound_used": 15855118844,
+        "turnover_rounding_allowance": 9.717129158797036e-05
+      },
+      {
+        "code": "sh.600919",
+        "date": "2023-08-08",
+        "turn": 0.6538,
+        "reported_total_share_before_floor": 15519093536,
+        "implied_float_share": 15856215509,
+        "total_share_lower_bound_used": 15856215509,
+        "turnover_rounding_allowance": 0.00010177118384827163
+      },
+      {
+        "code": "sh.600926",
+        "date": "2025-04-23",
+        "turn": 0.3882,
+        "reported_total_share_before_floor": 6312359446,
+        "implied_float_share": 6354667697,
+        "total_share_lower_bound_used": 6354667697,
+        "turnover_rounding_allowance": 0.0001645595054095827
+      },
+      {
+        "code": "sh.600926",
+        "date": "2025-04-24",
+        "turn": 0.5014,
+        "reported_total_share_before_floor": 6312359446,
+        "implied_float_share": 6354784803,
+        "total_share_lower_bound_used": 6354784803,
+        "turnover_rounding_allowance": 0.0001296649381731153
+      },
+      {
+        "code": "sh.601006",
+        "date": "2024-02-02",
+        "turn": 1.2197,
+        "reported_total_share_before_floor": 15747314635,
+        "implied_float_share": 16411070181,
+        "total_share_lower_bound_used": 16411070181,
+        "turnover_rounding_allowance": 5.9192424366647534e-05
+      },
+      {
+        "code": "sh.601006",
+        "date": "2024-02-05",
+        "turn": 1.7112,
+        "reported_total_share_before_floor": 15747314635,
+        "implied_float_share": 16411645337,
+        "total_share_lower_bound_used": 16411645337,
+        "turnover_rounding_allowance": 4.506311360448808e-05
+      },
+      {
+        "code": "sh.601009",
+        "date": "2025-06-16",
+        "turn": 0.583,
+        "reported_total_share_before_floor": 11074991754,
+        "implied_float_share": 11760343739,
+        "total_share_lower_bound_used": 11760343739,
+        "turnover_rounding_allowance": 0.00011291595197255576
+      },
+      {
+        "code": "sh.601009",
+        "date": "2025-06-17",
+        "turn": 0.497,
+        "reported_total_share_before_floor": 11074991754,
+        "implied_float_share": 11761324346,
+        "total_share_lower_bound_used": 11761324346,
+        "turnover_rounding_allowance": 0.00013072434607645875
+      },
+      {
+        "code": "sh.601127",
+        "date": "2023-10-20",
+        "turn": 7.0253,
+        "reported_total_share_before_floor": 1507370567,
+        "implied_float_share": 1507402218,
+        "total_share_lower_bound_used": 1507402218,
+        "turnover_rounding_allowance": 1.8540560545457133e-05
+      },
+      {
+        "code": "sh.601127",
+        "date": "2023-10-24",
+        "turn": 6.8534,
+        "reported_total_share_before_floor": 1507370567,
+        "implied_float_share": 1507398941,
+        "total_share_lower_bound_used": 1507398941,
+        "turnover_rounding_allowance": 1.8754778650013133e-05
+      },
+      {
+        "code": "sh.601229",
+        "date": "2026-10-21",
+        "turn": 0.4241,
+        "reported_total_share_before_floor": 14300212618,
+        "implied_float_share": 14315636642,
+        "total_share_lower_bound_used": 14315636642,
+        "turnover_rounding_allowance": 0.00015147606696533838
+      },
+      {
+        "code": "sh.601229",
+        "date": "2026-10-22",
+        "turn": 0.3548,
+        "reported_total_share_before_floor": 14300212618,
+        "implied_float_share": 14318175310,
+        "total_share_lower_bound_used": 14318175310,
+        "turnover_rounding_allowance": 0.00017910935738444194
+      },
+      {
+        "code": "sh.601689",
+        "date": "2024-07-19",
+        "turn": 0.639,
+        "reported_total_share_before_floor": 1162775933,
+        "implied_float_share": 1597930203,
+        "total_share_lower_bound_used": 1597930203,
+        "turnover_rounding_allowance": 0.00010389671361502347
+      },
+      {
+        "code": "sh.601689",
+        "date": "2024-07-22",
+        "turn": 0.592,
+        "reported_total_share_before_floor": 1162775933,
+        "implied_float_share": 1598039527,
+        "total_share_lower_bound_used": 1598039527,
+        "turnover_rounding_allowance": 0.00011135135135135136
+      },
+      {
+        "code": "sh.601838",
+        "date": "2024-12-13",
+        "turn": 0.9162,
+        "reported_total_share_before_floor": 3813965279,
+        "implied_float_share": 3968654988,
+        "total_share_lower_bound_used": 3968654988,
+        "turnover_rounding_allowance": 7.548788474132285e-05
+      },
+      {
+        "code": "sh.601838",
+        "date": "2024-12-16",
+        "turn": 2.2009,
+        "reported_total_share_before_floor": 3813965279,
+        "implied_float_share": 3968723068,
+        "total_share_lower_bound_used": 3968723068,
+        "turnover_rounding_allowance": 3.726157481030488e-05
+      },
+      {
+        "code": "sh.601878",
+        "date": "2024-10-28",
+        "turn": 1.9936,
+        "reported_total_share_before_floor": 3883157339,
+        "implied_float_share": 3951240821,
+        "total_share_lower_bound_used": 3951240821,
+        "turnover_rounding_allowance": 4.0096308186195826e-05
+      },
+      {
+        "code": "sh.601878",
+        "date": "2024-10-29",
+        "turn": 2.5944,
+        "reported_total_share_before_floor": 3883157339,
+        "implied_float_share": 3951116520,
+        "total_share_lower_bound_used": 3951116520,
+        "turnover_rounding_allowance": 3.312673450508788e-05
+      }
+    ],
+    "lower_bound_rule": "When latest/proxy-selected reported totalShare is below inferred float by more than max(0.00001, 0.00006/turn) (capped at 0.05; 0.005 if turn missing), total_share is set to ceil(inferred float_share). These rows are estimates, not quarterly reported values."
+  },
+  "float_share": {
+    "available": true,
+    "units": "shares (股)",
+    "source": "BaoStock standard daily volume and turn; inferred daily",
+    "coverage_rows": 303806,
+    "coverage_stocks": 300,
+    "validation_against_quarterly_liqaShare": {
+      "comparable_quarter_observations": 4756,
+      "median_abs_relative_difference": 3.476573842113886e-05,
+      "p95_abs_relative_difference": 0.0007855996524282503,
+      "max_abs_relative_difference": 0.5056624596820096,
+      "within_0.1_percent": 4546,
+      "within_0.5_percent": 4663,
+      "within_1_percent": 4700,
+      "sample_comparisons": [
+        {
+          "code": "sh.600000",
+          "statDate": "2022-12-31",
+          "nearest_trading_day": "2022-12-30",
+          "reported_liqaShare": 29352174170,
+          "implied_float_share": 29368538240,
+          "abs_relative_difference": 0.000557507935
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2023-03-31",
+          "nearest_trading_day": "2023-03-31",
+          "reported_liqaShare": 29352174759,
+          "implied_float_share": 29354209370,
+          "abs_relative_difference": 6.9317215e-05
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2023-06-30",
+          "nearest_trading_day": "2023-06-30",
+          "reported_liqaShare": 29352175421,
+          "implied_float_share": 29343327795,
+          "abs_relative_difference": 0.000301429992
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2023-09-30",
+          "nearest_trading_day": "2023-09-28",
+          "reported_liqaShare": 29352176396,
+          "implied_float_share": 29365602094,
+          "abs_relative_difference": 0.000457400426
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2023-12-31",
+          "nearest_trading_day": "2023-12-29",
+          "reported_liqaShare": 29352176848,
+          "implied_float_share": 29341518229,
+          "abs_relative_difference": 0.00036312874
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2024-03-31",
+          "nearest_trading_day": "2024-03-29",
+          "reported_liqaShare": 29352177224,
+          "implied_float_share": 29350946602,
+          "abs_relative_difference": 4.1926089e-05
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2024-06-30",
+          "nearest_trading_day": "2024-06-28",
+          "reported_liqaShare": 29352177375,
+          "implied_float_share": 29347577640,
+          "abs_relative_difference": 0.000156708477
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2024-09-30",
+          "nearest_trading_day": "2024-09-30",
+          "reported_liqaShare": 29352177607,
+          "implied_float_share": 29351138205,
+          "abs_relative_difference": 3.541141e-05
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2024-12-31",
+          "nearest_trading_day": "2024-12-31",
+          "reported_liqaShare": 29352178302,
+          "implied_float_share": 29346593702,
+          "abs_relative_difference": 0.000190261859
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2025-03-31",
+          "nearest_trading_day": "2025-03-31",
+          "reported_liqaShare": 29352178996,
+          "implied_float_share": 29346425089,
+          "abs_relative_difference": 0.000196029978
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2025-06-30",
+          "nearest_trading_day": "2025-06-30",
+          "reported_liqaShare": 30264499183,
+          "implied_float_share": 29355003088,
+          "abs_relative_difference": 0.030051582532
+        },
+        {
+          "code": "sh.600000",
+          "statDate": "2025-09-30",
+          "nearest_trading_day": "2025-09-30",
+          "reported_liqaShare": 31354686988,
+          "implied_float_share": 30493795209,
+          "abs_relative_difference": 0.027456557909
+        }
+      ]
+    },
+    "formula": "round(volume_shares * 100 / turn_percent)",
+    "input_rows_with_positive_volume_and_turn": 303495,
+    "rows_without_positive_volume_or_turn": 311,
+    "rows_without_positive_volume_or_turn_that_are_suspended_volume_zero_or_blank": 311,
+    "suspended_or_missing_rows_forward_filled_from_prior_trading_day": 311,
+    "leading_missing_rows_backward_filled_from_next_trading_day": 0,
+    "missing_after_within_stock_fill": 0,
+    "caveat": "Derived from rounded volume/turnover, so rounding to whole shares can produce tiny differences versus the reported quarter-end liqaShare. Suspended days inherit the preceding trading day's same-stock estimate; see fill counts. This is an estimate of daily float shares."
+  },
+  "share_order_check": {
+    "tolerance_for_rounding_excess": "max(0.00001, 0.00006 / turn_percent), capped at 0.05; 0.005 if turn missing",
+    "rows_where_float_share_exceeds_total_share_above_tolerance": 0,
+    "rows_where_rounded_float_estimate_exceeds_total_share_at_any_amount": 40621,
+    "max_relative_float_estimate_excess_over_total_share": 0.0012105560718505257,
+    "inferred_float_not_materially_above_total_share_all_rows": true
+  },
+  "main_net_inflow_yuan": {
+    "available": false,
+    "coverage_rows": 0,
+    "column_values": "all blank (empty CSV field, not zero)",
+    "units": "yuan (元) if a real source is later merged",
+    "reason": "BaoStock 0.9.4 does not provide per-stock main-force order-flow net inflow. Its daily-history endpoint rejects moneyFlow/netMFAmount, and query_cash_flow_data is an accounting cash-flow statement, not a main-funds order-flow measure. No values were fabricated and this is not complete satisfaction of the net-inflow request."
+  }
+}

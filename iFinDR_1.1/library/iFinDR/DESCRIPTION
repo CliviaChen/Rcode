@@ -1,0 +1,13 @@
+Package: iFinDR
+Type: Package
+Title: What the package does (short line)
+Version: 1.1
+Date: 2026-09-14
+Author: Who wrote it
+Maintainer: Who to complain to <yourfault@somewhere.net>
+Description: More about what it does (maybe more than one line)
+License: What license is it under?
+Archs: i386, x86
+Packaged: 2026-09-14 07:44:24 UTC; admin
+NeedsCompilation: no
+Built: R 4.6.1; ; 2026-12-22 05:27:01 UTC; windows

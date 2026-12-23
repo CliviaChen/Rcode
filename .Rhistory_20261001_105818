@@ -1,0 +1,11 @@
+##### 5.判断数据类型&数据类型转换 #####
+is.numeric(2025-09-15)
+# 多类型数据合并在一个向量中
+x1 <- c("abc", 123)
+plot(1:10,2:11,type ='1')
+load("C:/Users/cbxss/Desktop/Rcode/.RData")
+library(readxl)
+library(foreign, lib.loc = "C:/Program Files/R/R-4.6.1/library")
+install.packages("pedquant")
+library(pedquant)
+library(WDI)

@@ -1,0 +1,46 @@
+{
+  "requested": 300,
+  "succeeded": 300,
+  "failed": {},
+  "rows": 303806,
+  "start": "2022-10-01",
+  "end": "2026-12-22",
+  "actual_min_date": "2022-10-10",
+  "actual_max_date": "2026-12-21",
+  "stocks": 300,
+  "trading_dates": 1021,
+  "seconds": 931.5,
+  "file_size_bytes": 22450611,
+  "fields": [
+    "date",
+    "stock_code",
+    "stock_name",
+    "code",
+    "open",
+    "high",
+    "low",
+    "close",
+    "preclose",
+    "volume",
+    "amount",
+    "adjustflag",
+    "turn",
+    "tradestatus",
+    "pctChg",
+    "isST",
+    "close_tr",
+    "ret1_from_pct"
+  ],
+  "file": "baostock_csi300_daily.csv.gz",
+  "requested_adjustflag": "2=前复权",
+  "adjustflag_observed_counts": {
+    "2": 303236,
+    "3": 570
+  },
+  "quality_notes": {
+    "close_tr": "按pctChg后向复位到最后实际收盘价的连续复权总收益价；用于MA和跨期收益",
+    "ret1_from_pct": "pctChg/100，停牌日为空",
+    "adjustflag_anomaly": "sz.302132 中航成飞：2025-02-14及之前返回3(不复权)，之后返回2；直接close比值会产生断点，故用close_tr",
+    "suspended_rows": 311
+  }
+}

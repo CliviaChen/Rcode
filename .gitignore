@@ -1,0 +1,19 @@
+# Local Python packages installed for data-source validation
+.deps_data/
+.pip_cache/
+.pip_tmp/
+__pycache__/
+*.py[cod]
+
+# Local sandbox/ACL diagnostics
+_acl-recovery/
+acl-recovery/
+
+# Local DeepSeek Harness conversation exports
+dsh-session-session-*/
+dsh-session-*.zip
+
+# Temporary R/unzip extraction leftovers under the data folder
+final_task/data_source_validation/raw/*/
+*.tmp
+~$*
