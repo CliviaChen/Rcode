@@ -1,0 +1,4 @@
+Stkcd [证券代码] - 参考屈文洲（2011）。
+Trddt [交易日期] - null
+B_Amount [主动性买入成交金额] - null
+S_Amount [主动性卖出成交金额] - null

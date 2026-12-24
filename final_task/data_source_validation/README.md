@@ -1,5 +1,7 @@
 # iFinD 替代数据源实测（2026-12-22）
 
+> 2026-12-24 更新：已收到同花顺个股买卖不平衡数据（`个股买卖不平衡/`），并已完成沪深300日资金净流入的对齐，见第 7 节。上一节“资金流仍缺/该列留空”的结论只代表 2026-12-22 当时的状态。
+
 背景：iFinD 终端能正常登录，但本机账号 `zjsutfs001` 的 SuperCommand 登录实测为
 “登录失败! 错误代码：-1 原因：没有使用权限”；官方 R 包 iFinDR 1.1 也因同样原因不可用。
 下面是在本机实际安装、实际联网取数后的结果，不只是查文档。
@@ -156,3 +158,54 @@
   ```
 
 - 结论：BaoStock 可补 **历史总股本的近似日频序列** 和 **可校验的日频流通股本估计**，已另存并验证；**不能补主力资金净流入**，该列明确留空。新的部分文件与原来的纯量价日线并存，原始文件未被覆盖。
+
+## 7. 个股买卖不平衡 → 沪深300 日资金净流入（2026-12-24）
+
+### 7.1 原始数据
+
+- `个股买卖不平衡/` 下 6 个分块 `HF_BSImbalance*.csv`（全部 A 股）合计 **5,246,282 行 × 4 列**：`Stkcd`（证券代码）、`Trddt`（交易日期）、`B_Amount`（主动性买入成交金额，元）、`S_Amount`（主动性卖出成交金额，元）；字段释义见同目录 `HF_BSImbalance[DES][csv].txt`。
+- 覆盖 5,825 只证券、966 个交易日、**2022-12-22 至 2026-12-21**；无空值，`(Stkcd, Trddt)` 无重复，金额均非负。
+- 6 个文件行数分别为 1,000,000×5 + 246,282；输入文件的 SHA-256 记录在 `raw/main_inflow_alignment_audit.json`，处理前后未变。
+
+### 7.2 处理口径
+
+1. **股票池** = `baostock_csi300_daily_with_shares_partial.csv.gz` 中的 300 个 `stock_code`（当前沪深300样本，2026-11-30 权重口径）；按要求不按历史成分变化调整，因此沿用前文“按当前成分回看”的生存者偏差披露。
+2. **代码变更对齐（新增 501 行）**：同花顺的买卖不平衡数据在 2022-12-22 至 2025-02-14 用旧代码 `300114`（中航电测），2025-02-17 起改用 `302132`（中航成飞）；BaoStock 则以 `302132` 贯穿全期。二者是同一家公司的连续历史（代码变更，不是成分调整），故把 `300114` 的 501 行并入 `302132`。若不并入，`302132` 将缺 2025-02-17 之前的 501 个交易日；并入后 `302132` 共 948 行。
+3. **日资金净流入** = `B_Amount - S_Amount`（单位：元），用整数“千分之一元”相减，结果保留 3 位小数。新列名 `main_net_inflow_yuan`（与宽表原先的全空列同名）。
+4. 对齐键：`(Trddt, Stkcd)` ↔ BaoStock 的 `(date, stock_code)`。
+
+### 7.3 产出文件（均未覆盖原文件）
+
+| 文件 | 内容 |
+|---|---|
+| `个股买卖不平衡/沪深300_个股买卖不平衡_含日资金净流入.csv` | 筛选并做代码对齐后的买卖不平衡表：**287,224 行 × 5 列**（`Stkcd, Trddt, B_Amount, S_Amount, main_net_inflow_yuan`）；300 只、966 个交易日、2022-12-22 至 2026-12-21；按 `Trddt, Stkcd` 排序；17,437,437 bytes |
+| `raw/baostock_csi300_daily_with_shares_and_main_inflow.csv` | 原 with_shares 宽表的新 CSV：**303,806 行 × 21 列**；前 20 列与源 gzip 逐字段文本完全一致（已全量比对），原全空的 `main_net_inflow_yuan` 填入 **287,224 行**、**16,582 行为空**；61,886,310 bytes |
+| `raw/main_inflow_coverage_by_date.csv` | 每日 `baostock_rows / filled_rows / missing_rows / complete` |
+| `raw/main_inflow_coverage_gaps.csv` | 16,582 条空白的逐行原因 |
+| `raw/main_inflow_zero_side_anomalies.csv` | 25 条 B 或 S 为 0 的异常提示（见 7.5） |
+| `raw/main_inflow_alignment_audit.json` | 输入输出哈希、行数、缺口原因与质量核对 |
+
+脚本：`merge_bs_imbalance_to_csi300.py`（生成上述 CSV）、`verify_main_inflow_in_R.R`（R 复核，已运行通过）。
+
+### 7.4 覆盖率与缺口（留空，不补 0）
+
+- 全区间 303,806 行中 **287,224 行有值（94.54%）**、16,582 行为空。空白原因：
+  - **15,499 行**：早于买卖不平衡源起点 2022-12-22（BaoStock 从 2022-10-10 开始）；
+  - **598 行**：2 个全市场整日缺失的交易日——`2025-05-15`（298 行）、`2026-04-30`（300 行）；源数据在这两天整日无任何记录；
+  - **283 行**：BaoStock `tradestatus=0` 的停牌日，源无记录；
+  - **202 行**：BaoStock 显示正常交易但源恰无该股该日记录（例如 2025-01-27 缺 112 行、2025-05-06 缺 10 行、2024-10-08 缺 7 行，其余为零散）。
+- 从 2022-12-22 起的 966 个交易日中，**679 天全覆盖，289 天有缺口**。缺口一律保留为空白（NA），没有拿 0 填充；逐行原因见 `raw/main_inflow_coverage_gaps.csv`。
+
+### 7.5 数据质量提示
+
+- 用 BaoStock 的 `amount` 与 `B_Amount + S_Amount` 做数量级核对：比值中位数 0.9876、P1 0.8610、P99 0.9988、合计 0.9789。二者口径并不完全相同（主动买入+主动卖出不等于全部成交额），仅作参考，**没有用 amount 改动任何数值**。
+- **25 行**（19 行 `B_Amount=0`、6 行 `S_Amount=0`）的买卖不平衡金额几乎为 0，而同日 BaoStock 成交额很大（多在涨跌停、大幅异动日，如 601136 首创证券 2022-12-22、302132 中航成飞 2023-02-06）。已按题面公式照算并保留，仅列入 `raw/main_inflow_zero_side_anomalies.csv`；后续建模前建议按异常值处理（置缺失/剔除/缩尾）并在报告中说明。
+- R 复核结果：筛选表 287,224 行、300 只、966 日、无重复键；`main_net_inflow_yuan = B_Amount - S_Amount` 的浮点残差最大 3.7e-06 元；宽表 303,806 行中非空 287,224、空 16,582，且与筛选表逐键一致。
+
+复现（PowerShell，目录 `C:\Users\cbxss\Desktop\R\Rcode\final_task\data_source_validation`）：
+
+```powershell
+$py = 'C:\Users\cbxss\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
+& $py -X utf8 -B .\merge_bs_imbalance_to_csi300.py
+& 'C:\Program Files\R\R-4.6.1\bin\Rscript.exe' --vanilla .\verify_main_inflow_in_R.R
+```
