@@ -1,0 +1,16 @@
+variable,family,label
+log_volume,交易量,对数成交量
+volume_ratio20,交易量,20日量比
+amplitude,价格振幅,当日振幅（昨收基准）
+ret1,收益率,昨日收益率
+ret5,收益率,5日收益率
+ret20,收益率,20日收益率
+vol20,收益率,20日已实现波动率
+macd_dif_pct,MACD,MACD DIF占价格比
+macd_hist_pct,MACD,MACD柱占价格比
+kdj_k,KDJ,KDJ-K
+kdj_d,KDJ,KDJ-D
+kdj_j,KDJ,KDJ-J
+obv_z20,OBV,OBV的20日标准分
+obv_slope20,OBV,OBV的20日斜率
+cci14,CCI,CCI(14)

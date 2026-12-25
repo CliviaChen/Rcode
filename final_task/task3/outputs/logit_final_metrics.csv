@@ -1,0 +1,17 @@
+metric,value
+n,243
+events,18
+non_events,225
+events_per_variable,18
+loglik_null,-64.1646485936278
+loglik_model,-54.0010599693361
+null_deviance,128.329297187256
+residual_deviance,108.002119938672
+df_null,242
+df_residual,241
+AIC,112.002119938672
+BIC,118.988242825353
+mcfadden_r2,0.158398570662492
+AUC_apparent,0.801728395061728
+Brier,0.0617783337667591
+Brier_skill_vs_base,0.0992718936806529

@@ -1,0 +1,3 @@
+test,null,statistic,df,p_value,reject_5pct
+Jarque-Bera,正态分布（偏度0且超额峰度0）,175.396148398676,2,8.18861215473917e-39,TRUE
+Shapiro-Wilk,日收益率来自正态分布,0.967990905494687,,1.70208776826939e-11,TRUE

@@ -1,0 +1,21 @@
+date		交易日期
+stock_code	六位股票代码
+stock_name	股票简称
+code	带交易所前缀的代码
+open	开盘价
+high		最高价
+low		最低价
+close	收盘价
+preclose		前收盘价
+volume		当日成交量（股）
+amount		当日成交金额（元）
+adjustflag	复权方式：2 为前复权，1 为后复权，3 为不复权；本表绝大多数为前复权
+turn		换手率（%）
+tradestatus	交易状态：1 正常交易，0 停牌
+pctChg	当日涨跌幅（%）
+isST		是否为 ST/风险警示股票：1 是，0 否
+close_tr		计算用的连续复权总收益价，不是原始收盘价；按官方 pctChg 构造，用于稳定计算日收益、均值和跨期收益
+ret1_from_pct	当日收益率的小数形式
+total_share	总股本估计值
+float_share	流通股本估计值
+main_net_inflow_yuan		主力资金净流入

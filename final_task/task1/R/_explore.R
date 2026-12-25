@@ -1,0 +1,47 @@
+suppressPackageStartupMessages(library(data.table))
+
+args <- commandArgs(FALSE)
+fp <- sub("^--file=", "", args[grep("^--file=", args)])
+ROOT <- dirname(normalizePath(fp))
+PROJ <- normalizePath(file.path(ROOT, "..", ".."))
+raw <- file.path(PROJ, "data_source_validation", "use_raw_final",
+                 "baostock_csi300_daily_with_shares_and_main_inflow.csv")
+dt <- fread(raw, na.strings = c("", "NA"), encoding = "UTF-8")
+cat("DIM:", dim(dt), "\n")
+print(names(dt))
+print(sapply(dt, class))
+cat("dates:", as.character(min(dt$date)), as.character(max(dt$date)), "\n")
+dt[, date := as.IDate(date)]
+cat("unique stocks/dates:", uniqueN(dt$stock_code), uniqueN(dt$date), "\n")
+cat("tradestatus table:\n"); print(table(dt$tradestatus, useNA = "ifany"))
+cat("isST table:\n"); print(table(dt$isST, useNA = "ifany"))
+cat("NA counts:\n"); print(colSums(is.na(dt)))
+cat("amount<=0:", sum(dt$amount <= 0, na.rm = TRUE), " volume<=0:", sum(dt$volume <= 0, na.rm = TRUE), "\n")
+dt[, vwap := amount / volume]
+print(dt[date == as.IDate("2026-11-30")][order(-vwap)][1:8, .(stock_code, stock_name, close, close_tr, amount, volume, vwap, total_share, float_share, turn)])
+print(summary(dt[date == as.IDate("2026-11-30"), vwap]))
+cat("final date vwap vs close correlation:", cor(dt[date == as.IDate("2026-11-30"), vwap], dt[date == as.IDate("2026-11-30"), close]), "\n")
+cat("trading rows missing main inflow:", dt[tradestatus == 1, sum(is.na(main_net_inflow_yuan))], "\n")
+cat("final date main inflow missing:", dt[date == as.IDate("2026-11-30"), sum(is.na(main_net_inflow_yuan))], "\n")
+cat("final date tradestatus 1:", dt[date == as.IDate("2026-11-30"), sum(tradestatus == 1)], "\n")
+cal <- sort(unique(dt$date))
+for (d in c("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-11")) {
+  cat(d, "index:", match(as.IDate(d), cal), "in calendar:", as.IDate(d) %in% cal, "\n")
+}
+cat("302132 boundary:\n")
+print(dt[stock_code == "sz.302132" & date %in% as.IDate(c("2025-02-14", "2025-02-17")), .(date, open, high, low, close, preclose, pctChg, close_tr, adjustflag, vwap, total_share)])
+cat("row counts per date min/max:", dt[, .N, by = date][, range(N)], "\n")
+cat("signal to exit all tradestatus counts:\n")
+print(dt[date %in% as.IDate(c("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-11")), .(n = .N, trading = sum(tradestatus == 1)), by = date])
+cat("main inflow quantiles at final:\n"); print(quantile(dt[date == as.IDate("2026-11-30"), main_net_inflow_yuan], na.rm = TRUE))
+cat("names length/unique:", length(dt$stock_name), uniqueN(dt$stock_name), length(unique(dt$stock_name)), "\n")
+print(head(dt[, .(stock_code, stock_name, nchar_stockname = nchar(stock_name))], 15))
+print(dt[, .(n = .N, uniq_names = uniqueN(stock_name), first_name = stock_name[1]), by = stock_code][1:10])
+cat("name lengths:\n"); print(table(nchar(dt$stock_name), useNA = "ifany"))
+cat("302132 names:\n"); print(unique(dt[stock_code == 302132, stock_name]))
+cat("rows/stock distribution:\n"); print(table(dt[, .N, by = stock_code]$N))
+cat("panel gaps:\n")
+chk <- dt[, .(n = .N, first = min(date), last = max(date)), by = stock_code]
+chk[, expected := length(cal) - match(first, cal) + 1L]
+print(chk[n != expected])
+cat("all end at final date:", all(chk$last == max(cal)), "\n")

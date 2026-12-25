@@ -1,0 +1,17 @@
+metric,value
+n_forecast,243
+n_default,18
+default_rate,0.0740740740740741
+expected_default,12.15
+alpha,0.05
+kupiec_lr,2.59904713508587
+kupiec_p,0.106927986008703
+binomial_upper_p,0.0638701474599564
+christoffersen_lr_ind,0.108318236882155
+christoffersen_p_ind,0.742066982884946
+christoffersen_lr_cc,2.70736537196802
+christoffersen_p_cc,0.258287315946563
+n00,207
+n01,17
+n10,17
+n11,1

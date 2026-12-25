@@ -17,3 +17,6 @@ dsh-session-*.zip
 final_task/data_source_validation/raw/*/
 *.tmp
 ~$*
+
+# Local R command history
+.Rhistory
